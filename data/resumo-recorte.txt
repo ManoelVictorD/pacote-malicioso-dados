@@ -1,0 +1,1 @@
+4.030 registros em 60 dias ate 15/12/2026; 3.601 no npm (89,4%). Fonte: OpenSSF/OSV via Vulnpocalypse, 15/12/2026.

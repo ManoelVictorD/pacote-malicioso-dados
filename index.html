@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacote Malicioso em Dados: onde a campanha se concentra</title>
+<meta name="description" content="Dashboard BI completo dos 4.030 registros de pacotes maliciosos em 60 dias até 15/12/2026, com 3.601 no npm: concentração, ecossistemas, simulador de triagem e método reproduzível.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101820">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pacote Malicioso em Dados">
+<meta property="og:description" content="89% dos registros em um ecossistema: concentração, triagem e método.">
+<meta property="og:url" content="https://manoelvictord.github.io/pacote-malicioso-dados/">
+<meta property="og:image" content="https://manoelvictord.github.io/pacote-malicioso-dados/screenshots/desktop.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-buster.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o dashboard</a>
+<div class="casca">
+<aside class="lateral">
+  <p class="coord">OpenSSF/OSV · 60 dias até 15/12/2026</p>
+  <h1>Pacote Malicioso <span>em Dados</span></h1>
+  <p class="subtitulo">4.030 registros de pacotes maliciosos, 3.601 só no npm. Este dashboard mostra a concentração, o que o recorte não publica e quanto custa triar a campanha.</p>
+  <nav class="abas" role="tablist" aria-label="Visões do dashboard">
+    <button type="button" role="tab" data-aba="geral" aria-selected="true">Visão geral</button>
+    <button type="button" role="tab" data-aba="adocao" aria-selected="false">Ecossistemas</button>
+    <button type="button" role="tab" data-aba="participacao" aria-selected="false">Concentração</button>
+    <button type="button" role="tab" data-aba="simulador" aria-selected="false">Simulador de triagem</button>
+    <button type="button" role="tab" data-aba="dados" aria-selected="false">Dados e método</button>
+  </nav>
+  <p id="frescor-aviso" class="frescor"></p>
+</aside>
+<main id="conteudo" class="conteudo">
+  <section class="filtros" aria-label="Filtros do dashboard">
+    <label>Natureza do dado
+      <select id="filtro-natureza">
+        <option value="todos">Todas</option>
+        <option value="publicado">Publicado</option>
+        <option value="derivado">Derivado</option>
+        <option value="nao-publicado">Não publicado</option>
+      </select>
+    </label>
+    <label>Escala do gráfico
+      <select id="filtro-escala">
+        <option value="linear">Linear</option>
+        <option value="log">Logarítmica</option>
+      </select>
+    </label>
+    <label>Buscar ecossistema
+      <input id="filtro-busca" type="search" placeholder="npm, PyPI...">
+    </label>
+    <p id="filtro-erro" class="erro" role="alert"></p>
+  </section>
+  <section data-visao="geral" class="visao">
+    <div id="kpis" class="kpis" aria-live="polite" aria-busy="true"></div>
+    <div id="grafico-geral"></div>
+    <div id="detalhe" aria-live="polite"></div>
+  </section>
+  <section data-visao="adocao" class="visao" hidden>
+    <div id="grafico-adocao"></div>
+    <div id="marcos"></div>
+  </section>
+  <section data-visao="participacao" class="visao" hidden>
+    <div id="grafico-participacao"></div>
+  </section>
+  <section data-visao="simulador" class="visao" hidden>
+    <form id="form-simulador">
+      <label>Pacotes novos por dia <input id="sim-pacotes" type="number" min="1" value="67"></label>
+      <label>Percentual malicioso <input id="sim-pct" type="number" min="0" step="0.1" value="1"></label>
+      <label>Minutos de triagem por pacote <input id="sim-minutos" type="number" min="1" value="20"></label>
+      <label>Analistas <input id="sim-analistas" type="number" min="1" value="2"></label>
+    </form>
+    <div id="sim-resultado" aria-live="polite"></div>
+    <div id="sim-ranking"></div>
+    <div id="sim-distribuicao"></div>
+  </section>
+  <section data-visao="dados" class="visao" hidden>
+    <div id="qualidade"></div>
+    <div class="acoes">
+      <button type="button" id="exportar-csv">Exportar tabela em CSV</button>
+      <button type="button" id="copiar-resumo">Copiar resumo</button>
+      <label class="arquivo">Importar CSV estilo OSV <input id="importar" type="file" accept=".csv,.txt"></label>
+    </div>
+    <p id="importar-erro" role="alert"></p>
+    <div id="importado"></div>
+    <div id="tabela-meses"></div>
+  </section>
+</main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="src/app.mjs"></script>
+</body>
+</html>
