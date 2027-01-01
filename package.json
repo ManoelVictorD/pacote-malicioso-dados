@@ -2,7 +2,7 @@
   "description": "Dashboard BI completo e analise reproduzivel dos 4.030 registros de pacotes maliciosos em 60 dias, 3.601 no npm: concentracao, ecossistemas, simulador de triagem, distribuicao e metodo.",
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
-    "axe-core": "4.10.3",
+    "axe-core": "4.14.1",
     "knip": "6.57.0",
     "pixelmatch": "^8.0.0",
     "playwright-core": "^1.55.0",
